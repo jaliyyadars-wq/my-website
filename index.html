@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<title>JALIYYA DARS Admission</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f6f9;
+}
+
+header {
+    background: #0d6efd;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    background: #0d6efd;
+    color: white;
+    padding: 12px;
+    border: none;
+    width: 100%;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #0b5ed7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>JALIYYA DARS</h1>
+    <p>Admission Open (Class 8 - 12) | Course: JALALI</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>ഞങ്ങളെക്കുറിച്ച്</h2>
+<p>JALIYYA DARS 8 മുതൽ 12 വരെ ക്ലാസുകളിലെ വിദ്യാർത്ഥികൾക്കായി "ജലാലി" കോഴ്‌സ് നൽകുന്നു.</p>
+</div>
+
+<div class="card">
+<h2>ഓൺലൈൻ അഡ്മിഷൻ ഫോം</h2>
+
+<form id="admissionForm">
+
+<input type="text" id="name" placeholder="വിദ്യാർത്ഥിയുടെ പേര്" required>
+
+<input type="text" id="parent" placeholder="രക്ഷിതാവിന്റെ പേര്" required>
+
+<select id="class">
+<option>ക്ലാസ് തിരഞ്ഞെടുക്കുക</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
+<option>11</option>
+<option>12</option>
+</select>
+
+<input type="text" id="phone" placeholder="ഫോൺ നമ്പർ" required>
+
+<input type="text" id="school" placeholder="സ്കൂളിന്റെ പേര്" required>
+
+<textarea id="address" placeholder="വിലാസം"></textarea>
+
+<button type="submit">Submit on WhatsApp</button>
+
+</form>
+</div>
+
+</div>
+
+<script>
+document.getElementById("admissionForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let parent = document.getElementById("parent").value;
+    let cls = document.getElementById("class").value;
+    let phone = document.getElementById("phone").value;
+    let school = document.getElementById("school").value;
+    let address = document.getElementById("address").value;
+
+    let message =
+`*JALIYYA DARS ADMISSION*%0A
+Name: ${name}%0A
+Parent: ${parent}%0A
+Class: ${cls}%0A
+Phone: ${phone}%0A
+School: ${school}%0A
+Address: ${address}`;
+
+    let whatsappURL = "https://wa.me/919961536331?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+});
+</script>
+
+</body>
+</html>
